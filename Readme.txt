@@ -5,7 +5,7 @@ Plugin link: http://www.hackingethics.com/blog/wordpress-plugins/igit-related-po
 Tags: Posts,Related Posts,SEO,Post.
 Requires at least: 2.3
 Tested up to: 2.9.2
-Stable tag: 1.4
+Stable tag: 1.5
 
 
 == Description ==
@@ -15,6 +15,8 @@ Stable tag: 1.4
 - By using this plugin on your blog you can attract your visitors to other related articles of your blog.<br />
 - This plugin is also SEO friendly.<br />
 - Ajax Based Admin Options.<br />
+- Exclude Categories from Related Posts.<br />
+- <b>Note : This plugin is showing thumb images which are exists in posts and also exists on same server, Images from remote server are not showing in related posts to prevent bandwidth theft.</b><br />
 
 = Major Features =
 1. Automatically inserts one widget of Related Posts after post.<br />
@@ -23,6 +25,7 @@ Stable tag: 1.4
 4. Option to enter Thumb Width and Height.<br />
 5. Three options to select related posts style - Horizontal, Vertical, Simple Style.<br />
 6. Ajax Based Admin Options.<br />
+7. Exclude Categories from Related Posts.<br />
 
 = Included Files =
 
@@ -68,7 +71,10 @@ I got so many mail from users that it is always showing No related posts, So I h
 = 1.4. =
 Exclude Categories Feature added.
 
-== Upgrade Notice ==
+= 1.5. =
+in_array argument bug resolved.
+
+=
 * Users will be informed every time the plugin upgrades.<br />
 
 == Screenshots ==
