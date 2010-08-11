@@ -2,10 +2,10 @@
 Contributors: Ankur Gandhi
 Donate link: http://www.hackingethics.com/
 Plugin link: http://www.hackingethics.com/blog/wordpress-plugins/igit-related-posts-with-thumb-image-after-posts/
-Tags: Posts,Related Posts,SEO,Post.
+Tags: Posts,Related Posts,Related Posts plugin with Thumb image, Thumb Image,SEO,Post.
 Requires at least: 2.3
 Tested up to: 3.0
-Stable tag: 2.1.4
+Stable tag: 2.1.5
 
 
 == Description ==
