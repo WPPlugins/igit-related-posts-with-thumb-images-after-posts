@@ -21,7 +21,6 @@ function igit_add_css_style()
 <style type="text/css">
 #igit_rpwt_css {
 background:<?php echo "#".$igit_rpwt['bk_color'].";"; ?>
-
 font-size:12px; 
 font-style:normal; 
 color:<?php echo "#".$igit_rpwt['fonts_color']; ?> !important;
@@ -69,21 +68,13 @@ color:<?php echo "#".$igit_rpwt['fonts_color'].";"; ?>
 .igit_relpost:hover
 {
 	border-bottom:4px solid #808080;
-	
-	
 	background-color:<?php echo "#".$igit_rpwt['bk_hover_color'].";"; ?>
 	
 }
 .igit_relpost {
 padding-top:7px;
-border-right-color-ltr-source:physical;
-border-right-color-rtl-source:physical;
 border-right-color-value:#DDDDDD;
-border-right-style-ltr-source:physical;
-border-right-style-rtl-source:physical;
 border-right-style-value:solid;
-border-right-width-ltr-source:physical;
-border-right-width-rtl-source:physical;
 border-right-width-value:1px;
 float:left;
 <?php
@@ -432,7 +423,7 @@ function igit_show_rel_post()
 	
     $output .= '</div>';
     if ($igit_rpwt['igit_credit'] == "1")
-        $output .= '<div style="font-size: 8px; float: left;width:100%;" ><a style="color:#D2D2D2" href="http://www.hackingethics.com/"  title="PHP Freelancer , PHP Freelancer India , Hire PHP Freelancer" title="PHP Freelancer , PHP Freelancer India , Hire PHP Freelancer">PHP Freelancer</a></div>';
+        $output .= '<div style="font-size: 8px; float: left;width:100%;" ><a style="color:#D2D2D2" href="http://www.hackingethics.com/"  title="PHP Programmer India,PHP Developer India,PHP Freelance Programmer,PHP freelance Developer">PHP Programmer India</a></div>';
     return $output;
 }
 function igit_rpwt_posts()
