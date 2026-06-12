@@ -1,68 +1,107 @@
 <?php
-/*
-Plugin Name: IGIT Related Post With Thumb
-Version:     4.5.3
-Plugin URI:  http://www.hackingethics.com/blog/wordpress-plugins/igit-related-posts-with-thumb-image-after-posts/
-Description: Show related posts with thumb image after Posts. Ajax Base Admin options.Options for dynamic height and width of Thumb.Plugin By <a href="http://www.hackingethics.com"><strong>Hacking Ethics</strong></a>.You can <a href="options-general.php?page=igit-rpwt">Configure...</a> it from <a href="options-general.php?page=igit-rpwt">Here.
-Author:      Ankur Gandhi
-Author URI:  http://www.hackingethics.com/
+/**
+ * Plugin Name: IGIT Related Posts With Thumb
+ * Plugin URI:  https://github.com/igit-rpwt
+ * Description: Display related posts with thumbnails after your post content. Supports grid/list layouts, shortcode, Gutenberg block, and transient caching.
+ * Version:     5.0
+ * Author:      Ankur Gandhi (modernised)
+ * License:     GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain: igit-related-posts-with-thumb-images-after-posts
+ * Domain Path: /languages
+ *
+ * @package IGIT_RPWT
+ */
 
-
-License: GNU General Public License (GPL), v3 (or newer)
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
-Tags:Related posts, related post with images
-Copyright (c) 2010 - 2012 Ankur Gandhi. All rights reserved.
- 
-This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-*/
-
-
-if (!defined('ABSPATH')) die("Aren't you supposed to come here via WP-Admin?");
-if ( ! defined( 'WP_CONTENT_URL' ) )
-      define( 'WP_CONTENT_URL', get_option( 'siteurl' ) . '/wp-content' );
-if ( ! defined( 'WP_CONTENT_DIR' ) )
-      define( 'WP_CONTENT_DIR', ABSPATH . 'wp-content' );
-if ( ! defined( 'WP_PLUGIN_URL' ) )
-      define( 'WP_PLUGIN_URL', WP_CONTENT_URL. '/plugins' );
-if ( ! defined( 'IGIT_RPWT_PLUGIN_FOLDER_NAME' ) )
-      define( 'IGIT_RPWT_PLUGIN_FOLDER_NAME', 'igit-related-posts-with-thumb-images-after-posts' );	  	  
-if ( ! defined( 'IGIT_RPWT_CSS_URL' ) )
-      define( 'IGIT_RPWT_CSS_URL', WP_CONTENT_URL. '/plugins/'.IGIT_RPWT_PLUGIN_FOLDER_NAME.'/css' );
-if ( ! defined( 'IGIT_RPWT_JS_URL' ) )
-      define( 'IGIT_RPWT_JS_URL', WP_CONTENT_URL. '/plugins/'.IGIT_RPWT_PLUGIN_FOLDER_NAME.'/jsscripts' );	  
-	 
-require_once(dirname(__FILE__).'/inc/igit_init.php');
-
-require_once(dirname(__FILE__).'/inc/core.php');
-if(is_admin())
-{
-	require_once(dirname(__FILE__).'/inc/admin_core.php');
-	global $igit_rpwt;
-	add_action('init', create_function('', 'wp_enqueue_script("jquery");')); // Make sure jQuery is always loaded
-	add_action( 'admin_enqueue_scripts', 'igit_admin_enqueue_script' );
-	add_action( 'admin_enqueue_scripts', 'igit_admin_enqueue_style' );
-	
-
-	//wp_enqueue_script('jquery-form');   
-	//wp_enqueue_script('jscolor','/wp-content/plugins/igit-related-posts-with-thumb-images-after-posts/jsscripts/jscolor.js'); 
-	//wp_enqueue_style('my-style', '/wp-content/plugins/igit-related-posts-with-thumb-images-after-posts/css/igit_style.css');
-	add_action('admin_head', 'igit_action_javascript');
-	add_action('wp_ajax_igit_save_ajax', 'igit_action_callback');
-	add_action('admin_menu', 'igit_plugin_menu'); // for admin menu inside this after clicking on plugin file function will be called.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
-else
-{
-	add_action( 'wp_enqueue_scripts', 'igit_front_enqueue_style' );
-	$igit_rpwt_lat = get_option('igit_rpwt');
-	if($igit_rpwt_lat)
-	{
-		$igit_rpwt = $igit_rpwt_lat;
+
+// ── Constants ────────────────────────────────────────────────────────────────
+
+define( 'IGIT_RPWT_VERSION',          '5.0' );
+define( 'IGIT_RPWT_PLUGIN_DIR',       plugin_dir_path( __FILE__ ) );
+define( 'IGIT_RPWT_PLUGIN_URL',       plugin_dir_url( __FILE__ ) );
+define( 'IGIT_RPWT_BASENAME',         plugin_basename( __FILE__ ) );
+define( 'IGIT_RPWT_PRO_MONTHLY_PRICE', '$6.99' );
+
+// ── Freemius SDK ─────────────────────────────────────────────────────────────
+if ( ! function_exists( 'igit_rpwt_fs' ) ) {
+	// Create a helper function for easy SDK access.
+	function igit_rpwt_fs() {
+		global $igit_rpwt_fs;
+
+		if ( ! isset( $igit_rpwt_fs ) ) {
+			// Include Freemius SDK.
+			require_once dirname( __FILE__ ) . '/vendor/freemius/start.php';
+
+			$igit_rpwt_fs = fs_dynamic_init( array(
+				'id'                  => '25804',
+				'slug'                => 'igit-related-posts-with-thumb-images-after-posts',
+				'premium_slug'        => 'igit-related-pro',
+				'type'                => 'plugin',
+				'public_key'          => 'pk_a734c9a4205e24ea288ba4b84e9c9',
+				'is_premium'          => false,
+				'premium_suffix'      => 'Pro',
+				'has_premium_version' => true,
+				'has_addons'          => false,
+				'has_paid_plans'      => true,
+				'is_org_compliant'    => true,
+				'menu'                => array(
+					'slug'       => 'igit-rpwt',
+					'first-path' => 'admin.php?page=igit-rpwt',
+					'support'    => false,
+				),
+			) );
+		}
+
+		return $igit_rpwt_fs;
 	}
-	add_action('wp_head', 'igit_add_css_style');
-	if($igit_rpwt['auto_show'] == "1")
-	{
-		add_filter('the_content', 'igit_total_content');
+
+	// Init Freemius.
+	igit_rpwt_fs();
+	// Signal that SDK was initiated.
+	do_action( 'igit_rpwt_fs_loaded' );
+}
+
+// ── Pro version check ─────────────────────────────────────────────────────────
+// Returns true when a valid Freemius license is active for the Pro version.
+if ( ! function_exists( 'igit_rpwt_is_pro' ) ) {
+	/**
+	 * True only when the Pro add-on plugin is physically active (IGIT_RPWT_PRO
+	 * constant is defined at boot) AND the Freemius license is valid/not expired.
+	 * Requiring the constant prevents stale DB license data from enabling Pro
+	 * features when the Pro plugin has been deactivated.
+	 */
+	function igit_rpwt_is_pro() {
+		return defined( 'IGIT_RPWT_PRO' ) && igit_rpwt_fs()->can_use_premium_code();
 	}
 }
-?>
+
+// ── Autoload classes ─────────────────────────────────────────────────────────
+
+require_once IGIT_RPWT_PLUGIN_DIR . 'includes/class-settings.php';
+require_once IGIT_RPWT_PLUGIN_DIR . 'includes/class-image-helper.php';
+require_once IGIT_RPWT_PLUGIN_DIR . 'includes/class-query.php';
+require_once IGIT_RPWT_PLUGIN_DIR . 'includes/class-renderer.php';
+require_once IGIT_RPWT_PLUGIN_DIR . 'includes/class-series.php';
+require_once IGIT_RPWT_PLUGIN_DIR . 'includes/class-widget.php';
+require_once IGIT_RPWT_PLUGIN_DIR . 'includes/class-plugin.php';
+require_once IGIT_RPWT_PLUGIN_DIR . 'public/class-frontend.php';
+
+// WP-CLI commands — only loaded when the CLI runner is active.
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	require_once IGIT_RPWT_PLUGIN_DIR . 'includes/class-cli.php';
+	WP_CLI::add_command( 'igit-rpwt', 'IGIT_RPWT_CLI' );
+}
+
+if ( is_admin() ) {
+	require_once IGIT_RPWT_PLUGIN_DIR . 'admin/class-admin.php';
+	require_once IGIT_RPWT_PLUGIN_DIR . 'admin/class-metabox.php';
+}
+
+// ── Boot ─────────────────────────────────────────────────────────────────────
+// Defer boot until plugins_loaded so Freemius and all plugins are fully initialised.
+add_action( 'plugins_loaded', function () {
+	new IGIT_RPWT_Plugin();
+}, 1 );

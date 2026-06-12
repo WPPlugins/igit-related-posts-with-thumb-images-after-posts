@@ -1,0 +1,182 @@
+# Copyright (C) 2026 IGIT Related Posts With Thumb
+# This file is distributed under the same license as the IGIT Related Posts With Thumb package.
+msgid ""
+msgstr ""
+"Project-Id-Version: IGIT Related Posts With Thumb 5.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/igit-rpwt\n"
+"POT-Creation-Date: 2026-03-07T00:00:00+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Generator: WP-CLI 2.x\n"
+
+#: includes/class-settings.php:43
+msgid "Related Posts"
+msgstr ""
+
+#: includes/class-settings.php:47
+msgid "No related posts found."
+msgstr ""
+
+#: admin/class-admin.php:31
+msgid "Related Posts With Thumb"
+msgstr ""
+
+#: admin/class-admin.php:33
+msgid "Related Posts"
+msgstr ""
+
+#: admin/class-admin.php:57
+msgid "Display Settings"
+msgstr ""
+
+#: admin/class-admin.php:65
+msgid "Heading Text"
+msgstr ""
+
+#: admin/class-admin.php:66
+msgid "Auto-show After Post"
+msgstr ""
+
+#: admin/class-admin.php:67
+msgid "Number of Posts"
+msgstr ""
+
+#: admin/class-admin.php:68
+msgid "Layout"
+msgstr ""
+
+#: admin/class-admin.php:69
+msgid "No Posts Found Text"
+msgstr ""
+
+#: admin/class-admin.php:77
+msgid "Thumbnail Settings"
+msgstr ""
+
+#: admin/class-admin.php:84
+msgid "Show Thumbnail"
+msgstr ""
+
+#: admin/class-admin.php:85
+msgid "Thumbnail Size"
+msgstr ""
+
+#: admin/class-admin.php:86
+msgid "Default / Fallback Image"
+msgstr ""
+
+#: admin/class-admin.php:94
+msgid "Query Settings"
+msgstr ""
+
+#: admin/class-admin.php:101
+msgid "Find Related Posts By"
+msgstr ""
+
+#: admin/class-admin.php:102
+msgid "Show Title"
+msgstr ""
+
+#: admin/class-admin.php:103
+msgid "Exclude Categories"
+msgstr ""
+
+#: admin/class-admin.php:104
+msgid "Cache Duration (seconds)"
+msgstr ""
+
+#: admin/class-admin.php:116
+msgid "Set to 0 to disable caching. 43200 = 12 hours, 86400 = 24 hours."
+msgstr ""
+
+#: admin/class-admin.php:125
+msgid "When enabled, related posts are automatically added after the post content."
+msgstr ""
+
+#: admin/class-admin.php:133
+msgid "Grid (horizontal)"
+msgstr ""
+
+#: admin/class-admin.php:134
+msgid "List (vertical)"
+msgstr ""
+
+#: admin/class-admin.php:147
+msgid "Category &amp; Tag (recommended)"
+msgstr ""
+
+#: admin/class-admin.php:148
+msgid "Category only"
+msgstr ""
+
+#: admin/class-admin.php:149
+msgid "Tag only"
+msgstr ""
+
+#: admin/class-admin.php:163
+msgid "\"igit-rpwt-thumb\" is the plugin's built-in 300×200 size."
+msgstr ""
+
+#: admin/class-admin.php:174
+msgid "Choose Image"
+msgstr ""
+
+#: admin/class-admin.php:180
+msgid "Shown when a related post has no image."
+msgstr ""
+
+#: admin/class-admin.php:188
+msgid "Posts in checked categories will not appear in related posts."
+msgstr ""
+
+#: admin/class-admin.php:199
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: admin/class-admin.php:230
+msgid "Settings"
+msgstr ""
+
+#: admin/views/settings-page.php:20
+msgid "Manual Placement"
+msgstr ""
+
+#: admin/views/settings-page.php:35
+msgid "Gutenberg Block"
+msgstr ""
+
+#: admin/views/settings-page.php:41
+msgid "Cache"
+msgstr ""
+
+#: admin/views/settings-page.php:48
+msgid "Flush All Cache"
+msgstr ""
+
+#: admin/views/settings-page.php:57
+msgid "Cache cleared."
+msgstr ""
+
+#: admin/views/settings-page.php:22
+msgid "To place related posts manually, disable \"Auto-show\" above and add this to your theme template:"
+msgstr ""
+
+#: admin/views/settings-page.php:26
+msgid "Or use the shortcode directly in any post or page:"
+msgstr ""
+
+#: admin/views/settings-page.php:29
+msgid "With attributes:"
+msgstr ""
+
+#: admin/views/settings-page.php:37
+msgid "Search for \"Related Posts\" in the block inserter to add the block to any post or page."
+msgstr ""
+
+#: admin/views/settings-page.php:43
+msgid "Related posts are cached per-post. Cache is automatically cleared when a post is saved."
+msgstr ""
