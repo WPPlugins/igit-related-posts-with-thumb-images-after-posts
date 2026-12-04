@@ -3,7 +3,7 @@
  * Plugin Name: IGIT Related Posts With Thumb
  * Plugin URI:  https://github.com/igit-rpwt
  * Description: Display related posts with thumbnails after your post content. Supports grid/list layouts, shortcode, Gutenberg block, and transient caching.
- * Version:     5.0
+ * Version:     5.0.1
  * Author:      Ankur Gandhi (modernised)
  * License:     GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // ── Constants ────────────────────────────────────────────────────────────────
 
-define( 'IGIT_RPWT_VERSION',          '5.0' );
+define( 'IGIT_RPWT_VERSION',          '5.0.1' );
 define( 'IGIT_RPWT_PLUGIN_DIR',       plugin_dir_path( __FILE__ ) );
 define( 'IGIT_RPWT_PLUGIN_URL',       plugin_dir_url( __FILE__ ) );
 define( 'IGIT_RPWT_BASENAME',         plugin_basename( __FILE__ ) );
@@ -103,5 +103,8 @@ if ( is_admin() ) {
 // ── Boot ─────────────────────────────────────────────────────────────────────
 // Defer boot until plugins_loaded so Freemius and all plugins are fully initialised.
 add_action( 'plugins_loaded', function () {
+	// Post Nudges moved to the Lingerly plugin: drop leftover settings once.
+	IGIT_RPWT_Settings::maybe_remove_nudge_settings();
+
 	new IGIT_RPWT_Plugin();
 }, 1 );

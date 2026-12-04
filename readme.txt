@@ -1,15 +1,15 @@
-=== IGIT Related Posts and Post Nudges ===
+=== IGIT Related Posts With Thumb ===
 Contributors: phpaddicted
 Donate link: https://php-freelancer.in/igit-related-posts-and-post-nudges-wordpress-plugin/
-Tags: related posts, gutenberg block, elementor, woocommerce, post nudges
+Tags: related posts, thumbnails, gutenberg block, elementor, woocommerce
 Requires at least: 6.1
-Tested up to: 7.0
-Stable tag: 5.0
+Tested up to: 7.1
+Stable tag: 5.0.1
 Requires PHP: 7.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show related posts with thumbnails and post nudges. Six layouts, Gutenberg block, Elementor widget, shortcode, and smart content matching.
+Show related posts with thumbnails after your content. Six layouts, Gutenberg block, Elementor widget, shortcode, and smart content matching.
 
 == Description ==
 
@@ -17,7 +17,7 @@ Show related posts with thumbnails and post nudges. Six layouts, Gutenberg block
 
 **IGIT Related Posts With Thumb** automatically shows related posts after your content using thumbnails, multiple layouts, and smart relation methods. It is lightweight, highly configurable, and developer-friendly.
 
-Looking for even more power? The **[Pro add-on](https://php-freelancer.in/igit-related-posts-and-post-nudges-wordpress-plugin/)** unlocks Analytics, Async Loading, Post Nudges, and Custom Post Type support.
+Looking for even more power? The **[Pro add-on](https://php-freelancer.in/igit-related-posts-and-post-nudges-wordpress-plugin/)** unlocks Analytics, Async Loading, and Custom Post Type support.
 
 = Free Features =
 
@@ -79,11 +79,9 @@ Looking for even more power? The **[Pro add-on](https://php-freelancer.in/igit-r
 
 = Pro Features =
 
-**Analytics** — Track every related post click. View top-performing posts, daily totals, and breakdowns by source (widget vs. nudge) from your WP dashboard. Configurable data retention with automatic daily cleanup.
+**Analytics** — Track every related post click. View top-performing posts and daily totals from your WP dashboard. Configurable data retention with automatic daily cleanup.
 
 **Async Loading** — Load related posts via AJAX after the page renders, improving TTFB on cached pages without sacrificing content.
-
-**Post Nudges** — Floating notification cards that surface a relevant post to keep visitors engaged. Choose from Compact, Card, and Minimal styles; position bottom-right/left or top-right/left; trigger on page load, 50% scroll, or exit intent; configure auto-dismiss duration and show interval. Animations include slide, fade, bounce, flip, zoom, and more.
 
 **Custom Post Type Support** — Extend related posts to any registered public post type.
 
@@ -115,7 +113,7 @@ Yes. Use the [igit_related_posts] shortcode, the Gutenberg block, the Elementor 
 Go to Settings → Related Posts → Cache Settings and set TTL to 0, or use WP-CLI: wp igit-rpwt flush-cache.
 
 = What does the Pro add-on include? =
-Analytics, Async Loading, Post Nudges, and Custom Post Type support. See: https://php-freelancer.in/igit-related-posts-and-post-nudges-wordpress-plugin/
+Analytics, Async Loading, and Custom Post Type support. See: https://php-freelancer.in/igit-related-posts-and-post-nudges-wordpress-plugin/
 
 
 == Screenshots ==
@@ -125,9 +123,14 @@ Analytics, Async Loading, Post Nudges, and Custom Post Type support. See: https:
 3. Admin settings — Query tab
 4. Per-post metabox override
 5. Analytics dashboard (Pro)
-6. Post Nudge in Card style (Pro)
 
 == Changelog ==
+
+= 5.0.1 =
+* Changed: Post Nudges have moved to their own free plugin, Lingerly – Read Next Nudges. Install Lingerly to keep showing "read next" cards. Saved Post Nudges settings are removed automatically when you update.
+* Fix: A "translation loaded too early" notice on WordPress 6.7 and newer.
+* Improved: The WP-CLI analytics commands check for a licensed Pro add-on.
+* Tested with WordPress 7.1.
 
 = 5.0 =
 * Complete plugin rewrite — modern PHP, zero legacy dependencies.
@@ -289,5 +292,8 @@ http://www.hackingethics.com/blog/wordpress-plugins/igit-related-posts-with-thum
 
 == Upgrade Notice ==
 
+= 5.0.1 =
+Post Nudges have moved to the free Lingerly plugin. Install Lingerly if you want to keep showing "read next" cards. Your related posts settings are not affected.
+
 = 5.0 =
-Major rewrite — six layout styles, Gutenberg block, Elementor widget, full-text matching, series taxonomy, per-post overrides, and a completely new admin UI. Timthumb removed; all thumbnails now use native WordPress image APIs. Security hardened: all inputs sanitised, all outputs escaped, nonce and capability checks on every admin action. Upgrade strongly recommended.
+Major rewrite: six layouts, Gutenberg block, Elementor widget, full-text matching, series, per-post overrides and a new admin UI. Timthumb removed; thumbnails use native WordPress images. Security hardened throughout. Upgrade strongly recommended.

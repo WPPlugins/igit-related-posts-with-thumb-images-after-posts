@@ -180,18 +180,6 @@ class IGIT_RPWT_Admin
 			array(self::class, 'render_integrations_preview'),
 			self::PAGE_SLUG
 		);
-
-		// ── Section: Post Nudges (Pro) ────────────────────────────
-		// When Pro is active the real fields are registered by IGIT_RPWT_Nudges at
-		// admin_init @25 on this same page slug.  We register the section here at @10
-		// so the page slug is correct; passing '__return_false' when Pro is active
-		// ensures no upgrade-preview markup is output and the JS PRO badge is hidden.
-		add_settings_section(
-			'igit_rpwt_nudges',
-			__('Post Nudges', 'igit-related-posts-with-thumb-images-after-posts'),
-			igit_rpwt_is_pro() ? '__return_false' : array(self::class, 'render_nudges_preview'),
-			self::PAGE_SLUG
-		);
 	}
 
 	// ── Field renderers ──────────────────────────────────────────────────────
@@ -858,87 +846,6 @@ class IGIT_RPWT_Admin
 
 		update_user_meta(get_current_user_id(), 'igit_rpwt_admin_theme', $theme);
 		wp_send_json_success();
-	}
-
-	// ── Post Nudges tab ────────────────────────────────────────────────
-
-	/**
-	 * Section callback: Post Nudges tab shown in free version.
-	 * Renders a static preview of all three notification styles with a PRO upgrade CTA.
-	 */
-	public static function render_nudges_preview()
-	{
-		self::render_pro_notice();
-		?>
-		<p style="margin:0 0 20px 20px;color:var(--igit-text-muted);font-size:13px;">
-			<?php esc_html_e('Post Nudges display floating notification cards that cycle through your posts/Custom Posts Types. Choose from three styles and four corner positions.', 'igit-related-posts-with-thumb-images-after-posts'); ?>
-		</p>
-		<div class="igit-rpwt-nudge-preview-wrap">
-
-			<?php /* ── Compact Style ──────────────────────── */ ?>
-			<div class="igit-rpwt-nudge-preview">
-				<span
-					class="igit-rpwt-nudge-preview__label"><?php esc_html_e('Compact', 'igit-related-posts-with-thumb-images-after-posts'); ?></span>
-				<div class="igit-rpwt-nudge igit-rpwt-nudge--compact igit-rpwt-nudge-preview__card">
-					<div class="igit-rpwt-nudge__thumb-wrap">
-						<div class="igit-rpwt-nudge__thumb-placeholder"></div>
-					</div>
-					<div class="igit-rpwt-nudge__body">
-						<span
-							class="igit-rpwt-nudge__label"><?php esc_html_e('You might also like', 'igit-related-posts-with-thumb-images-after-posts'); ?></span>
-						<span
-							class="igit-rpwt-nudge__title"><?php esc_html_e('10 Tips for Faster WordPress Sites', 'igit-related-posts-with-thumb-images-after-posts'); ?></span>
-						<span class="igit-rpwt-nudge__meta">&#9201; 4 min &middot; Performance</span>
-					</div>
-					<div class="igit-rpwt-nudge__actions">
-						<button class="igit-rpwt-nudge__skip"
-							type="button"><?php esc_html_e('Skip', 'igit-related-posts-with-thumb-images-after-posts'); ?></button>
-						<button class="igit-rpwt-nudge__close" type="button"
-							aria-label="<?php esc_attr_e('Dismiss', 'igit-related-posts-with-thumb-images-after-posts'); ?>">&times;</button>
-					</div>
-				</div>
-			</div>
-
-			<?php /* ── Card Style ────────────────────────── */ ?>
-			<div class="igit-rpwt-nudge-preview">
-				<span
-					class="igit-rpwt-nudge-preview__label"><?php esc_html_e('Card', 'igit-related-posts-with-thumb-images-after-posts'); ?></span>
-				<div class="igit-rpwt-nudge igit-rpwt-nudge--card igit-rpwt-nudge-preview__card">
-					<button class="igit-rpwt-nudge__close igit-rpwt-nudge__close--card" type="button"
-						aria-label="<?php esc_attr_e('Dismiss', 'igit-related-posts-with-thumb-images-after-posts'); ?>">&times;</button>
-					<div class="igit-rpwt-nudge__card-thumb">
-						<div class="igit-rpwt-nudge__thumb-placeholder igit-rpwt-nudge__thumb-placeholder--card"></div>
-						<span class="igit-rpwt-nudge__cat-badge">SEO</span>
-					</div>
-					<div class="igit-rpwt-nudge__card-body">
-						<span
-							class="igit-rpwt-nudge__label"><?php esc_html_e('You might also like', 'igit-related-posts-with-thumb-images-after-posts'); ?></span>
-						<span
-							class="igit-rpwt-nudge__title"><?php esc_html_e('How to Rank #1 on Google in 2026', 'igit-related-posts-with-thumb-images-after-posts'); ?></span>
-						<span class="igit-rpwt-nudge__meta">&#9201; 5 min &middot; Mar 10, 2026</span>
-						<a href="#" class="igit-rpwt-nudge__read-btn"
-							onclick="return false;"><?php esc_html_e('Read Article →', 'igit-related-posts-with-thumb-images-after-posts'); ?></a>
-					</div>
-					<button class="igit-rpwt-nudge__skip igit-rpwt-nudge__skip--card"
-						type="button"><?php esc_html_e('Skip', 'igit-related-posts-with-thumb-images-after-posts'); ?></button>
-				</div>
-			</div>
-
-			<?php /* ── Minimal Style ─────────────────────── */ ?>
-			<div class="igit-rpwt-nudge-preview">
-				<span
-					class="igit-rpwt-nudge-preview__label"><?php esc_html_e('Minimal', 'igit-related-posts-with-thumb-images-after-posts'); ?></span>
-				<div class="igit-rpwt-nudge igit-rpwt-nudge--minimal igit-rpwt-nudge-preview__card">
-					<span class="igit-rpwt-nudge__minimal-icon">&#128161;</span>
-					<span
-						class="igit-rpwt-nudge__minimal-text"><?php esc_html_e('You might like → Ultimate CSS Grid Guide', 'igit-related-posts-with-thumb-images-after-posts'); ?></span>
-					<button class="igit-rpwt-nudge__close" type="button"
-						aria-label="<?php esc_attr_e('Dismiss', 'igit-related-posts-with-thumb-images-after-posts'); ?>">&times;</button>
-				</div>
-			</div>
-
-		</div><!-- .igit-rpwt-nudge-preview-wrap -->
-		<?php
 	}
 
 	// ── Integrations tab ────────────────────────────────────────────────

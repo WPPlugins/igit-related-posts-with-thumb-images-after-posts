@@ -91,8 +91,8 @@ class IGIT_RPWT_CLI extends WP_CLI_Command {
 	 * @param array $assoc_args Named arguments.
 	 */
 	public function stats( $args, $assoc_args ) {
-		if ( ! class_exists( 'IGIT_RPWT_Analytics' ) ) {
-			WP_CLI::error( 'Analytics requires the IGIT Related Posts Pro add-on to be installed and active.' );
+		if ( ! igit_rpwt_is_pro() || ! class_exists( 'IGIT_RPWT_Analytics' ) ) {
+			WP_CLI::error( 'Analytics requires the IGIT Related Posts Pro add-on to be installed, active and licensed.' );
 		}
 
 		if ( ! IGIT_RPWT_Settings::get( 'enable_click_tracking' ) ) {
@@ -149,8 +149,8 @@ class IGIT_RPWT_CLI extends WP_CLI_Command {
 	 * @param array $assoc_args Named arguments (unused).
 	 */
 	public function create_table( $args, $assoc_args ) {
-		if ( ! class_exists( 'IGIT_RPWT_Analytics' ) ) {
-			WP_CLI::error( 'Analytics requires the IGIT Related Posts Pro add-on to be installed and active.' );
+		if ( ! igit_rpwt_is_pro() || ! class_exists( 'IGIT_RPWT_Analytics' ) ) {
+			WP_CLI::error( 'Analytics requires the IGIT Related Posts Pro add-on to be installed, active and licensed.' );
 		}
 		IGIT_RPWT_Analytics::create_table();
 		WP_CLI::success( 'Analytics table created / verified.' );

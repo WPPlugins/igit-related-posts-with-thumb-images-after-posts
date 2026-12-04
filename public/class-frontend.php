@@ -29,6 +29,15 @@ class IGIT_RPWT_Frontend
 		add_action('wp_enqueue_scripts', array($this, 'enqueue_assets'));
 		add_shortcode('igit_related_posts', array($this, 'shortcode'));
 
+		// Settings defaults are translated, so read them on init (WP 6.7+ notice otherwise).
+		add_action('init', array($this, 'maybe_auto_show'));
+	}
+
+	/**
+	 * Append related posts to the content when "auto show" is enabled.
+	 */
+	public function maybe_auto_show()
+	{
 		if (IGIT_RPWT_Settings::get('auto_show')) {
 			add_filter('the_content', array($this, 'append_to_content'));
 		}

@@ -92,30 +92,6 @@ class IGIT_RPWT_Settings {
 			// ── Analytics ─────────────────────────────────────────────────────────
 			'enable_click_tracking'    => false,
 			'analytics_retention_days' => 0,       // 0 = keep forever; Pro cron auto-purges when > 0
-
-			// ── Post Nudges (Pro) ─────────────────────────────────────────────────
-			'nudge_enabled'              => true,
-			'nudge_style'               => 'compact',   // 'compact', 'card', 'minimal'
-			'nudge_position'            => 'bottom-right', // 'bottom-right','bottom-left','top-right','top-left'
-			'nudge_trigger'             => 'immediate',  // 'immediate', 'scroll-50', 'exit-intent'
-			'nudge_animation'           => 'slide',      // 'slide', 'fade', 'bounce'
-			'nudge_duration'            => 7,            // seconds notification stays visible
-			'nudge_interval'            => 10,           // seconds between nudges
-			'nudge_max_count'           => 5,            // max nudges shown per page visit
-			'nudge_show_thumbnail'      => true,
-			'nudge_show_excerpt'        => false,
-			'nudge_show_date'           => false,
-			'nudge_mobile'              => false,
-			'nudge_post_count'          => 5,            // pool size fetched server-side
-			'nudge_link_target'         => 'same',       // 'same' or 'new'
-			'nudge_on_posts'            => true,
-			'nudge_on_pages'            => false,
-			'nudge_on_homepage'         => true,
-			'nudge_homepage_source'     => 'random',     // 'latest','popular','random','category','handpicked'
-			'nudge_homepage_category'   => '',      // 'taxonomy:term_id' format, e.g. 'category:5' or 'product_cat:12'
-			'nudge_homepage_post_ids'   => '',
-			'nudge_pause_on_hover'      => true,
-			'nudge_post_types'          => array( 'post' ), // CPTs to include in nudge pool
 		);
 
 		return $sanitised;
@@ -297,81 +273,6 @@ class IGIT_RPWT_Settings {
 			'analytics_retention_days' => isset( $raw['analytics_retention_days'] )
 				? min( 3650, max( 0, absint( $raw['analytics_retention_days'] ) ) )
 				: $defaults['analytics_retention_days'],
-
-			// ── Post Nudges (Pro) ─────────────────────────────────────────────────
-			'nudge_enabled'            => ! empty( $raw['nudge_enabled'] ),
-
-			'nudge_style'              => in_array( $raw['nudge_style'] ?? '', array( 'compact', 'card', 'minimal' ), true )
-				? $raw['nudge_style']
-				: $defaults['nudge_style'],
-
-			'nudge_position'           => in_array( $raw['nudge_position'] ?? '', array( 'bottom-right', 'bottom-left', 'top-right', 'top-left' ), true )
-				? $raw['nudge_position']
-				: $defaults['nudge_position'],
-
-			'nudge_trigger'            => in_array( $raw['nudge_trigger'] ?? '', array( 'immediate', 'scroll-50', 'exit-intent' ), true )
-				? $raw['nudge_trigger']
-				: $defaults['nudge_trigger'],
-
-			'nudge_animation'          => in_array( $raw['nudge_animation'] ?? '', array( 'slide', 'fade', 'bounce', 'flip', 'zoom', 'swing', 'pop', 'rubber', 'roll', 'drop' ), true )
-				? $raw['nudge_animation']
-				: $defaults['nudge_animation'],
-
-			'nudge_duration'           => isset( $raw['nudge_duration'] )
-				? min( 30, max( 1, absint( $raw['nudge_duration'] ) ) )
-				: $defaults['nudge_duration'],
-
-			'nudge_interval'           => isset( $raw['nudge_interval'] )
-				? min( 120, max( 5, absint( $raw['nudge_interval'] ) ) )
-				: $defaults['nudge_interval'],
-
-			'nudge_max_count'          => isset( $raw['nudge_max_count'] )
-				? min( 10, max( 1, absint( $raw['nudge_max_count'] ) ) )
-				: $defaults['nudge_max_count'],
-
-			'nudge_show_thumbnail'     => ! empty( $raw['nudge_show_thumbnail'] ),
-			'nudge_show_excerpt'       => ! empty( $raw['nudge_show_excerpt'] ),
-			'nudge_show_date'          => ! empty( $raw['nudge_show_date'] ),
-			'nudge_mobile'             => ! empty( $raw['nudge_mobile'] ),
-
-			'nudge_post_count'         => isset( $raw['nudge_post_count'] )
-				? min( 20, max( 1, absint( $raw['nudge_post_count'] ) ) )
-				: $defaults['nudge_post_count'],
-
-			'nudge_link_target'        => in_array( $raw['nudge_link_target'] ?? '', array( 'same', 'new' ), true )
-				? $raw['nudge_link_target']
-				: $defaults['nudge_link_target'],
-
-			'nudge_on_posts'           => ! empty( $raw['nudge_on_posts'] ),
-			'nudge_on_pages'           => ! empty( $raw['nudge_on_pages'] ),
-			'nudge_on_homepage'        => ! empty( $raw['nudge_on_homepage'] ),
-
-			'nudge_homepage_source'    => in_array( $raw['nudge_homepage_source'] ?? '', array( 'latest', 'popular', 'random', 'category', 'handpicked' ), true )
-				? $raw['nudge_homepage_source']
-				: $defaults['nudge_homepage_source'],
-
-			'nudge_homepage_category'  => isset( $raw['nudge_homepage_category'] )
-				? ( function ( $v ) {
-						// Accept 'taxonomy:term_id' format or empty string. Reject anything else.
-						$v = sanitize_text_field( (string) $v );
-						if ( '' === $v ) { return ''; }
-						// Backward-compat: plain integer means category taxonomy.
-						if ( is_numeric( $v ) ) { return (int) $v > 0 ? (string) absint( $v ) : ''; }
-						// New format: taxonomy:term_id
-						if ( preg_match( '/^[a-z0-9_-]+:\d+$/', $v ) ) { return $v; }
-						return '';
-				} )( $raw['nudge_homepage_category'] )
-				: $defaults['nudge_homepage_category'],
-
-			'nudge_homepage_post_ids'  => isset( $raw['nudge_homepage_post_ids'] )
-				? sanitize_text_field( $raw['nudge_homepage_post_ids'] )
-				: $defaults['nudge_homepage_post_ids'],
-
-			'nudge_pause_on_hover'     => ! empty( $raw['nudge_pause_on_hover'] ),
-
-			'nudge_post_types'         => isset( $raw['nudge_post_types'] ) && is_array( $raw['nudge_post_types'] )
-				? array_values( array_filter( array_map( 'sanitize_key', $raw['nudge_post_types'] ) ) )
-				: $defaults['nudge_post_types'],
 		);
 		// Pro-only settings: force safe defaults when the Pro add-on is not active.
 		if ( ! igit_rpwt_is_pro() ) {
@@ -379,8 +280,6 @@ class IGIT_RPWT_Settings {
 			$sanitised['enable_click_tracking'] = false;
 			$sanitised['multisite_search']      = false;
 			$sanitised['rotate_results']        = false;
-			// Nudges are entirely Pro — disable everything when Pro is not active.
-			$sanitised['nudge_enabled'] = false;
 			// Strip CPT post types — free users may only select built-in WP post types.
 			$builtin_types = array( 'post', 'page', 'attachment', 'revision', 'nav_menu_item' );
 			$sanitised['post_types'] = array_values( array_filter(
@@ -464,6 +363,36 @@ class IGIT_RPWT_Settings {
 		);
 
 		update_option( self::OPTION_KEY, $migrated );
+	}
+
+	/**
+	 * Remove leftover Post Nudges settings (nudge_* keys).
+	 *
+	 * Post Nudges moved to the separate Lingerly plugin. Sites updated from an
+	 * earlier version can still have nudge_* keys in the stored option; this
+	 * drops them so the option only holds settings this plugin uses.
+	 *
+	 * Called on plugins_loaded, before the Settings API sanitize callback is
+	 * registered (admin_init), so the stored values are not re-sanitised.
+	 * Does nothing once the keys are gone.
+	 */
+	public static function maybe_remove_nudge_settings() {
+		$saved = get_option( self::OPTION_KEY );
+		if ( ! is_array( $saved ) ) {
+			return;
+		}
+
+		$clean = array();
+		foreach ( $saved as $key => $value ) {
+			if ( 0 !== strpos( (string) $key, 'nudge_' ) ) {
+				$clean[ $key ] = $value;
+			}
+		}
+
+		if ( count( $clean ) !== count( $saved ) ) {
+			update_option( self::OPTION_KEY, $clean );
+			self::$cache = null;
+		}
 	}
 
 	/**
